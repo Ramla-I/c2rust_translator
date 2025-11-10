@@ -1,0 +1,9 @@
+Reasoning:
+- The original code uses raw C-style pointers, libc types, and unsafe extern "C" functions. In Rust, this pattern is unsafe and error-prone. We can model the same domain (2D shapes and collision tests) with safe, idiomatic Rust types and methods.
+- Replace C-style structs with Rust structs using descriptive names and inherent methods for basic vector math.
+- Remove unsafe/FFI style API (no pointers, no extern functions). Provide a safe, ergonomic API that operates on owned data or references.
+- Introduce an enum-based Shape abstraction (Circle and AABB) to enable safe dispatch without void pointers or manual type tags.
+- Return booleans directly instead of int/0-1 error codes; that aligns with Rust conventions.
+- Implement the same collision logic (circle-circle, circle-AABB, AABB-AABB) in safe, readable Rust, preserving the semantics.
+
+Safe and idiomatic Rust code:
