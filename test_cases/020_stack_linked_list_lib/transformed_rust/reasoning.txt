@@ -1,0 +1,6 @@
+Reasoning:
+- The original code uses a C-style singly linked list with raw pointers and unsafe blocks. In safe Rust, we should avoid raw pointers and unsafe where possible.
+- Represent the list with a safe, idiomatic linked list using Box and Option:
+  struct ListNode { value: i32, next: Option<Box<ListNode>> }
+- Instead of returning a sentinel like -1 when the list is empty, return an Option<i32> to indicate absence of a value. This is more idiomatic and safer.
+- Implement a safe function smallest_value(head: Option<&ListNode>) -> Option<i32> that traverses the list without mutating it, using as_deref to move through the next pointers.

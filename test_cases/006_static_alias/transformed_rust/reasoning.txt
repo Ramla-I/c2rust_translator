@@ -1,0 +1,10 @@
+Reasoning:
+- The original Rust/C hybrid uses unsafe blocks, raw pointers, and a C-style main with manual argument parsing via strtol, plus a static mutable inner state. This is unsafe and not idiomatic in Rust.
+- We should rewrite to safe, idiomatic Rust by:
+  - Replacing raw pointers with plain mutable references where state is shared across iterations.
+  - Replacing C-style printing with println!/eprintln!.
+  - Replacing strtol-based parsing with Rust’s parse on std::env::args.
+  - Eliminating unsafe/extern blocks and the static mutable global by instead keeping the needed state (inner) in safe Rust, passed through a pure function.
+- The logic of static_alias relies on a persistent inner value. In safe Rust, we keep inner as a local mutable variable within main and pass mutable references to static_alias, which updates and returns the next value. This preserves the intended computation without global mutable state.
+
+Safe, idiomatic Rust code:
